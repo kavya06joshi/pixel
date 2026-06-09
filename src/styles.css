@@ -1,0 +1,145 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-display: var(--font-display);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+:root {
+  --radius: 0.75rem;
+  --font-display: "Playfair Display", ui-serif, Georgia, serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Rebranded soft pink, rose, white, and light neutral palette */
+  --background: oklch(0.985 0.012 345); /* Soft light blush pink / light neutral */
+  --foreground: oklch(0.25 0.02 345);   /* Premium dark charcoal rose */
+  --card: oklch(1 0 0);                /* Pure white */
+  --card-foreground: oklch(0.25 0.02 345);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.25 0.02 345);
+  --primary: oklch(0.58 0.14 18);      /* Luxurious rose-terracotta / rich rose */
+  --primary-foreground: oklch(0.99 0.005 345);
+  --secondary: oklch(0.96 0.02 345);   /* Blush Pink */
+  --secondary-foreground: oklch(0.25 0.02 345);
+  --muted: oklch(0.95 0.015 345);
+  --muted-foreground: oklch(0.5 0.018 345);
+  --accent: oklch(0.93 0.035 345);     /* Deeper blush accent */
+  --accent-foreground: oklch(0.25 0.02 345);
+  --destructive: oklch(0.58 0.22 27);
+  --destructive-foreground: oklch(0.985 0.005 75);
+  --border: oklch(0.25 0.02 345 / 0.08);
+  --input: oklch(0.25 0.02 345 / 0.12);
+  --ring: oklch(0.58 0.14 18 / 0.3);
+}
+
+.dark {
+  --background: oklch(0.18 0.015 345); /* Elegant deep burgundy-dark gray */
+  --foreground: oklch(0.97 0.015 345);
+  --card: oklch(0.22 0.02 345);
+  --card-foreground: oklch(0.97 0.015 345);
+  --popover: oklch(0.22 0.02 345);
+  --popover-foreground: oklch(0.97 0.015 345);
+  --primary: oklch(0.65 0.12 18);
+  --primary-foreground: oklch(0.18 0.015 345);
+  --secondary: oklch(0.26 0.02 345);
+  --secondary-foreground: oklch(0.97 0.015 345);
+  --muted: oklch(0.26 0.02 345);
+  --muted-foreground: oklch(0.72 0.015 345);
+  --accent: oklch(0.3 0.025 345);
+  --accent-foreground: oklch(0.97 0.015 345);
+  --destructive: oklch(0.7 0.19 22);
+  --destructive-foreground: oklch(0.96 0.01 75);
+  --border: oklch(1 0 0 / 0.08);
+  --input: oklch(1 0 0 / 0.12);
+  --ring: oklch(0.65 0.12 18 / 0.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+  }
+
+  ::selection {
+    background: oklch(0.6 0.115 38 / 0.2);
+  }
+}
+
+@utility grain {
+  position: relative;
+  isolation: isolate;
+}
+@utility grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.08;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.18  0 0 0 0 0.16  0 0 0 0 0.15  0 0 0 0.6 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
+
+@utility deckle {
+  -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M2,1 Q5,0 8,1 T16,2 T24,1 T34,2 T44,1 T54,2 T64,1 T74,2 T84,1 T94,2 T99,1 L99,99 Q95,100 90,99 T80,98 T70,99 T60,98 T50,99 T40,98 T30,99 T20,98 T10,99 T1,98 Z' fill='black'/></svg>");
+  mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M2,1 Q5,0 8,1 T16,2 T24,1 T34,2 T44,1 T54,2 T64,1 T74,2 T84,1 T94,2 T99,1 L99,99 Q95,100 90,99 T80,98 T70,99 T60,98 T50,99 T40,98 T30,99 T20,98 T10,99 T1,98 Z' fill='black'/></svg>");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+@keyframes fade-up {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes scale-in {
+  0% { opacity: 0; transform: scale(0.96); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-up { animation: fade-up 0.8s cubic-bezier(0.32, 0.72, 0, 1) both; }
+.animate-fade-in { animation: fade-in 0.6s ease-out both; }
+.animate-scale-in { animation: scale-in 0.4s ease-out both; }
